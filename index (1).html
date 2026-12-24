@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Для мамы ❤️</title>
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;font-family:system-ui,sans-serif}
+.page{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}
+#one{background:#ffe3ec}
+button{font:700 26px system-ui,sans-serif;background:#d6336c;color:#fff;border:0;border-radius:40px;padding:22px 30px;animation:pulse 1.6s infinite}
+#two{background:linear-gradient(160deg,#d6336c,#7b1fa2);color:#fff;transform:translateX(100%);visibility:hidden;transition:transform 1s,visibility 1s}
+#two.show{transform:none;visibility:visible}
+h1{font-size:40px;line-height:1.3;position:relative;z-index:1;animation:float 3s ease-in-out infinite}
+.heart{position:absolute;bottom:-50px;animation:up linear forwards}
+@keyframes pulse{50%{transform:scale(1.07)}}
+@keyframes float{50%{transform:translateY(-16px)}}
+@keyframes up{to{transform:translateY(-115vh) rotate(30deg)}}
+</style>
+</head>
+<body>
+<section class="page" id="one">
+  <button id="btn">Привет, Луиза Сандбаиева</button>
+</section>
+<section class="page" id="two">
+  <h1>Мама, я тебя люблю<br>❤️❤️❤️</h1>
+</section>
+<script>
+const two = document.getElementById('two');
+document.getElementById('btn').onclick = () => {
+  two.classList.add('show');
+  setInterval(() => {
+    const h = document.createElement('span');
+    h.className = 'heart';
+    h.textContent = '❤️';
+    h.style.left = Math.random() * 90 + '%';
+    h.style.fontSize = 18 + Math.random() * 28 + 'px';
+    h.style.animationDuration = 3 + Math.random() * 3 + 's';
+    h.onanimationend = () => h.remove();
+    two.appendChild(h);
+  }, 300);
+};
+</script>
+</body>
+</html>
